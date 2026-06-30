@@ -1,0 +1,6 @@
+{
+  "name": "BanMaska",
+  "description": "A high-performance Progressive Web App (PWA) blueprint for secure, anonymous citizen grievance reporting and hyperlocal governance administration.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

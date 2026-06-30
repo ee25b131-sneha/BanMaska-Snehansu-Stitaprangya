@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased selection:bg-teal-500 selection:text-white;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.3);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.2);
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(13, 148, 136, 0.5);
+}
+
+/* Pulsing dot animation for location pins */
+@keyframes pulse-ring {
+  0% { transform: scale(0.33); opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+}
+
+/* Custom MapLibre styling overrides to match Teal/Slate system */
+.maplibregl-ctrl-group {
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  background-color: rgb(255, 255, 255) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.dark .maplibregl-ctrl-group {
+  border: 1px solid rgba(30, 41, 59, 0.8) !important;
+  background-color: rgb(15, 23, 42) !important;
+}
+.maplibregl-ctrl-group button {
+  width: 32px !important;
+  height: 32px !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
+  background-color: transparent !important;
+}
+.dark .maplibregl-ctrl-group button {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8) !important;
+}
+.maplibregl-ctrl-group button:last-child {
+  border-bottom: none !important;
+}
+.maplibregl-ctrl-group button span {
+  filter: contrast(0.5);
+}
+.dark .maplibregl-ctrl-group button span {
+  filter: invert(1) contrast(0.5);
+}
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(204, 251, 241, 0.5) !important;
+}
+.dark .maplibregl-ctrl-group button:hover {
+  background-color: rgba(13, 148, 136, 0.2) !important;
+}
+
